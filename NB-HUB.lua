@@ -185,6 +185,55 @@ end
 local home = newPage("Main")
 label(home, "MAIN FEATURES", 12)
 
+-- AUTO TIMER
+local autoTimer = false
+local timerButton
+
+timerButton = button(home, "Auto Timer : OFF", 55, function()
+    autoTimer = not autoTimer
+
+    timerButton.Text = "Auto Timer : " ..
+        (autoTimer and "ON" or "OFF")
+
+    timerButton.BackgroundColor3 = autoTimer
+        and Purple
+        or Color3.fromRGB(54, 42, 72)
+end)
+
+-- ANTI AFK (UI TOGGLE)
+local antiAfk = false
+local afkButton
+local afkStatus
+
+afkButton = button(home, "Anti AFK : OFF", 105, function()
+    antiAfk = not antiAfk
+
+    afkButton.Text = "Anti AFK : " ..
+        (antiAfk and "ON" or "OFF")
+
+    afkButton.BackgroundColor3 = antiAfk
+        and Purple
+        or Color3.fromRGB(54, 42, 72)
+
+    afkStatus.Text = antiAfk
+        and "AFK Mode: ON"
+        or "AFK Mode: OFF"
+end)
+
+afkStatus = create("TextLabel", {
+    Position = UDim2.fromOffset(15, 155),
+    Size = UDim2.new(1, -30, 0, 30),
+    BackgroundTransparency = 1,
+    Text = "AFK Mode: OFF",
+    TextColor3 = Muted,
+    TextSize = 13,
+    Font = Enum.Font.Gotham,
+    TextXAlignment = Enum.TextXAlignment.Left
+}, home)
+
+local home = newPage("Main")
+label(home, "MAIN FEATURES", 12)
+
 local autoTimer = false
 
 local timerButton = button(home, "Auto Timer : OFF", 55, function()
